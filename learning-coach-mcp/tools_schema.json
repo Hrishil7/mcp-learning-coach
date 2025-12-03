@@ -1,0 +1,87 @@
+[
+  {
+    "name": "generate_daily_digest",
+    "description": "Generates & returns digest and saves to digests.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "UUID of the user"
+        }
+      },
+      "required": ["user_id"]
+    }
+  },
+  {
+    "name": "add_content_source",
+    "description": "Adds a new content source (rss or html).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "UUID of the user"
+        },
+        "url": {
+          "type": "string",
+          "description": "URL of the source"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["rss", "html"],
+          "description": "Type of source"
+        }
+      },
+      "required": ["user_id", "url", "type"]
+    }
+  },
+  {
+    "name": "update_progress",
+    "description": "Updates user progress.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "UUID of the user"
+        },
+        "current_week": {
+          "type": "integer",
+          "description": "Current week number"
+        },
+        "current_topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of current topics"
+        }
+      },
+      "required": ["user_id", "current_week", "current_topics"]
+    }
+  },
+  {
+    "name": "search_insights",
+    "description": "Searches for insights.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "UUID of the user"
+        },
+        "query": {
+          "type": "string",
+          "description": "Search query"
+        },
+        "top_k": {
+          "type": "integer",
+          "default": 10,
+          "description": "Number of results"
+        }
+      },
+      "required": ["user_id", "query"]
+    }
+  }
+]

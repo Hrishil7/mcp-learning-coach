@@ -1,0 +1,49 @@
+{
+  "id": "digest-uuid-1",
+  "user_id": "user-uuid-1",
+  "week": 1,
+  "topics": ["python", "basics"],
+  "insights": [
+    {
+      "title": "Understanding Variables",
+      "level": "Beginner",
+      "short_explanation": "Variables are containers for storing data values. In Python, a variable is created the moment you first assign a value to it.",
+      "actionable_exercise": "Create two variables, x and y, assign them values 5 and 'Hello', and print them.",
+      "sources": ["https://example.com/python-vars"],
+      "relevance_score": 0.95
+    },
+    {
+      "title": "Data Types: Lists vs Tuples",
+      "level": "Beginner",
+      "short_explanation": "Lists are mutable sequences, while tuples are immutable. Use lists when data might change.",
+      "actionable_exercise": "Convert a list [1, 2, 3] into a tuple and try to modify the first element to see the error.",
+      "sources": ["https://example.com/python-types"],
+      "relevance_score": 0.90
+    },
+    {
+      "title": "Control Flow: If-Else",
+      "level": "Beginner",
+      "short_explanation": "Python uses indentation to define blocks of code for if statements.",
+      "actionable_exercise": "Write a script that checks if a number is positive, negative, or zero.",
+      "sources": ["https://example.com/control-flow"],
+      "relevance_score": 0.88
+    },
+    {
+      "title": "Functions Basics",
+      "level": "Beginner",
+      "short_explanation": "A function is a block of code which only runs when it is called. You can pass data, known as parameters, into a function.",
+      "actionable_exercise": "Define a function 'greet' that takes a name as an argument and prints 'Hello, [name]'.",
+      "sources": ["https://example.com/functions"],
+      "relevance_score": 0.85
+    },
+    {
+      "title": "Simple I/O",
+      "level": "Beginner",
+      "short_explanation": "Input and Output are handled by input() and print() functions.",
+      "actionable_exercise": "Ask the user for their name using input() and print a greeting.",
+      "sources": ["https://example.com/io"],
+      "relevance_score": 0.82
+    }
+  ],
+  "generated_at": "2025-12-01T10:00:00Z"
+}

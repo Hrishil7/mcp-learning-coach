@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: user
+          POSTGRES_PASSWORD: pass
+          POSTGRES_DB: learning_coach_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python 3.11
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.11"
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install httpx pytest-asyncio
+
+    - name: Security Check (Secrets)
+      run: |
+        # Simple check for accidental commit of real keys in .env.example
+        if grep -q "sk-" .env.example; then
+          echo "Found potential OpenAI key in .env.example!"
+          exit 1
+        fi
+
+    - name: Run Migrations
+      env:
+        DATABASE_URL: postgresql://user:pass@localhost:5432/learning_coach_test
+      run: |
+        # We use alembic or psql. Let's use psql for guaranteed extension creation in CI if alembic fails.
+        # But we set up alembic. Let's try it.
+        # First ensure psycopg2 is there (we added to reqs)
+        alembic upgrade head
+
+    - name: Run Tests
+      env:
+        DATABASE_URL: postgresql://user:pass@localhost:5432/learning_coach_test
+        OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        HF_API_KEY: ${{ secrets.HF_API_KEY }}
+        OFFLINE_MODE: ${{ secrets.OPENAI_API_KEY == '' && 'true' || 'false' }}
+      run: |
+        pytest tests/ -v

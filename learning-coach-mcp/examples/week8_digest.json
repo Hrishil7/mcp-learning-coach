@@ -1,0 +1,65 @@
+{
+  "id": "digest-uuid-8",
+  "user_id": "user-uuid-1",
+  "week": 8,
+  "topics": ["ai", "transformers"],
+  "insights": [
+    {
+      "title": "Self-Attention Mechanism",
+      "level": "Advanced",
+      "short_explanation": "Self-attention allows the model to weigh the importance of different words in a sentence relative to each other. The core formula is Attention(Q,K,V) = softmax(QK^T / sqrt(d_k)) V.",
+      "actionable_exercise": "Implement the scaled dot-product attention function in PyTorch using torch.matmul and torch.softmax.",
+      "sources": ["https://arxiv.org/abs/1706.03762"],
+      "relevance_score": 0.98
+    },
+    {
+      "title": "Positional Encoding",
+      "level": "Advanced",
+      "short_explanation": "Since transformers process tokens in parallel, they have no inherent sense of order. Positional encodings (sine/cosine functions) are added to embeddings to inject order information.",
+      "actionable_exercise": "Visualize the positional encoding matrix for a sequence length of 50 and dimension 128.",
+      "sources": ["https://jalammar.github.io/illustrated-transformer/"],
+      "relevance_score": 0.95
+    },
+    {
+      "title": "Multi-Head Attention",
+      "level": "Advanced",
+      "short_explanation": "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions.",
+      "actionable_exercise": "Extend your attention implementation to split the query, key, and value into 'h' heads and concatenate results.",
+      "sources": ["https://nlp.seas.harvard.edu/2018/04/03/attention.html"],
+      "relevance_score": 0.94
+    },
+    {
+      "title": "Layer Normalization in Transformers",
+      "level": "Advanced",
+      "short_explanation": "LayerNorm is applied over the embedding dimension. In the original paper, it's after the residual connection (Post-LN), but modern implementations often use Pre-LN for stability.",
+      "actionable_exercise": "Compare the gradients of Pre-LN vs Post-LN transformers on a toy task.",
+      "sources": ["https://arxiv.org/abs/2002.04745"],
+      "relevance_score": 0.92
+    },
+    {
+      "title": "Feed-Forward Networks",
+      "level": "Advanced",
+      "short_explanation": "Each attention layer is followed by a position-wise feed-forward network, consisting of two linear transformations with a ReLU activation in between.",
+      "actionable_exercise": "Implement the FFN block: FFN(x) = max(0, xW1 + b1)W2 + b2.",
+      "sources": ["https://d2l.ai/chapter_attention-mechanisms/transformer.html"],
+      "relevance_score": 0.90
+    },
+    {
+      "title": "Encoder-Decoder Architecture",
+      "level": "Advanced",
+      "short_explanation": "The original Transformer has an encoder stack and a decoder stack. The decoder has masked attention to prevent peeping at future tokens.",
+      "actionable_exercise": "Implement a causal mask for the decoder attention block.",
+      "sources": ["https://towardsdatascience.com/transformers-explained-visually-part-3-music-generation-10-86dcda51f88"],
+      "relevance_score": 0.88
+    },
+    {
+      "title": "Vision Transformers (ViT)",
+      "level": "Advanced",
+      "short_explanation": "Transformers can be applied to images by splitting the image into patches and treating them as tokens.",
+      "actionable_exercise": "Use a pre-trained ViT model from Hugging Face to classify an image.",
+      "sources": ["https://arxiv.org/abs/2010.11929"],
+      "relevance_score": 0.85
+    }
+  ],
+  "generated_at": "2026-01-20T10:00:00Z"
+}
